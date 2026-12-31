@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dersraf: Test ve MEB Kitapları</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f1ff;--card:#ffffffd9;--ink:#1d1646;--line:#6c5ce733}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d0a24;--card:#1b1640d9;--ink:#f1eeff;--line:#ffffff22}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:500 18px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-30%;z-index:-2;background:radial-gradient(circle at 25% 30%,#7c5cff66,transparent 35%),radial-gradient(circle at 75% 25%,#ff6b9d55,transparent 32%),radial-gradient(circle at 50% 75%,#16c7b755,transparent 35%);animation:aurora 16s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:rotate(25deg) scale(1.15)}}
+.ucan{position:fixed;z-index:-1;bottom:-60px;font-size:30px;opacity:.55;animation:uc linear infinite;pointer-events:none}
+@keyframes uc{to{transform:translateY(-115vh) rotate(360deg)}}
+main{max-width:760px;margin:auto;padding:28px 16px}
+h1{position:relative;display:table;font-size:clamp(3.2rem,16vw,5.5rem);line-height:1.1;margin:0 auto;text-align:center;font-weight:800;background:linear-gradient(90deg,#b388ff,#7c3aed,#e0b7ff,#9333ea,#c4b5fd,#b388ff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px #a855f799) drop-shadow(0 0 28px #7c3aed66);animation:renk 6s linear infinite,in .8s 1.9s both cubic-bezier(.2,1.8,.4,1)}
+@keyframes renk{to{background-position:300%}}@keyframes in{from{transform:scale(.3);opacity:0}}
+.year-badge{position:absolute;top:-.12em;right:-.72em;padding:.12em .38em;border:2px solid #fff;border-radius:999px;background:linear-gradient(135deg,#facc15,#f97316);color:#fff;font:800 .25em/1.2 system-ui,sans-serif;letter-spacing:.02em;filter:drop-shadow(0 2px 5px #7c3aed88);-webkit-text-fill-color:#fff;white-space:nowrap}
+main>p{text-align:center}
+h2{font-size:1.4rem;margin:30px 0 10px}h2::after{content:"";display:block;width:64px;height:6px;border-radius:9px;background:linear-gradient(90deg,#7c5cff,#ff5c93)}
+.sec{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;font-weight:800;padding:10px 18px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;transition:transform .2s cubic-bezier(.2,2,.4,1),box-shadow .2s}
+button:hover{transform:translateY(-4px) scale(1.06);box-shadow:0 10px 24px #7c5cff55}button:active{transform:scale(.9)}
+button[aria-pressed=true]{background:linear-gradient(120deg,#6a46f5,#d9387a);color:#fff;border-color:transparent;box-shadow:0 6px 20px #d9387a66}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+li{display:flex;animation:kart .5s both cubic-bezier(.2,1.5,.4,1)}
+li:nth-child(2){animation-delay:.05s}li:nth-child(3){animation-delay:.1s}li:nth-child(4){animation-delay:.15s}li:nth-child(5){animation-delay:.2s}li:nth-child(n+6){animation-delay:.25s}
+@keyframes kart{from{opacity:0;transform:translateY(28px) scale(.85)}}
+li a{--r:#7c5cff;flex:1;position:relative;overflow:hidden;background:var(--card);border-radius:18px;border-left:8px solid var(--r);box-shadow:0 6px 18px #0002;font-weight:800;overflow-wrap:anywhere;transition:transform .25s,box-shadow .25s}
+li:nth-child(4n+2) a{--r:#ff5c93}li:nth-child(4n+3) a{--r:#ffb020}li:nth-child(4n) a{--r:#14b8a6}
+li a:hover,li a:focus-visible{transform:translateY(-6px) rotate(-1deg);box-shadow:0 14px 30px #7c5cff55}
+li a::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff66 50%,transparent 65%);transform:translateX(-120%);transition:transform .6s}li a:hover::after,li a:active::after{transform:translateX(120%)}
+a{display:block;padding:14px 16px;color:inherit;text-decoration:none}small{display:block;opacity:.75;font-weight:500}
+.git{display:inline-block;margin:4px;background:linear-gradient(120deg,#6a46f5,#d9387a);color:#fff;border-radius:999px;font-weight:800;animation:nabiz 2s infinite}
+@keyframes nabiz{50%{transform:scale(1.06);box-shadow:0 8px 26px #d9387a88}}
+#acilis{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(circle,#4527a0,#0d0a24);color:#fff;font-size:3rem;font-weight:800;animation:git .8s 1.8s forwards;pointer-events:none}
+@keyframes git{to{clip-path:circle(0 at 50% 50%);visibility:hidden}}#acilis{clip-path:circle(150%)}
+.kitap{display:flex;gap:8px;align-items:end}.kitap i{width:20px;height:76px;border-radius:5px;background:linear-gradient(180deg,#e9d5ff,#9333ea);box-shadow:0 0 18px #c084fc99;animation:raf .8s both cubic-bezier(.2,1.8,.4,1)}
+.kitap i:nth-child(2){height:100px;background:linear-gradient(180deg,#f3e8ff,#7c3aed);animation-delay:.2s}.kitap i:nth-child(3){height:64px;background:linear-gradient(180deg,#ddd6fe,#a855f7);animation-delay:.4s}
+@keyframes raf{from{transform:translateY(-200px) rotate(60deg);opacity:0}}
+.konfeti{position:fixed;width:10px;height:10px;border-radius:3px;pointer-events:none;z-index:8}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#acilis,.ucan{display:none}}
+
+#yt{grid-template-columns:repeat(auto-fill,minmax(245px,1fr))}#yt li{min-width:0}#yt li a{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:12px;padding:12px;border-left-width:5px;min-height:104px}.hoca-foto{width:76px;height:76px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,#7c5cff,#ff5c93);box-shadow:0 3px 12px #0002;display:block}.hoca-logo-youtube{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#ff0033;color:#fff;font:800 30px/1 system-ui;box-shadow:0 3px 12px #0002}.hoca-logo-youtube svg{width:34px;height:34px;fill:currentColor}.hoca-avatar{width:76px;height:76px;flex:none;border-radius:50%;display:grid;place-items:center;position:relative;overflow:hidden;color:white;background:linear-gradient(145deg,hsl(var(--avatar-hue),78%,55%),hsl(calc(var(--avatar-hue) + 48),72%,32%));border:3px solid #ffffffcc;box-shadow:0 3px 12px #0002;font:800 25px/1 system-ui}.hoca-avatar::before{content:"";position:absolute;inset:7px;border:1px solid #ffffff88;border-radius:50%}.hoca-avatar i{position:absolute;right:1px;bottom:1px;width:25px;height:19px;border-radius:7px;background:#ff0033;border:2px solid white;display:grid;place-items:center;font:normal 10px/1 system-ui;color:white}.hoca-bilgi{min-width:0}.hoca-bilgi strong{display:block;line-height:1.2}.hoca-bilgi small{margin-top:5px}.hoca-etiket{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:20px;background:#7c5cff18;margin-top:5px}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:22px 0}.tool-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 8px 24px #00000012}.tool-card h2{margin:0 0 12px}.tool-card h2::after{display:none}.flag-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#d71920,#a90008);color:white;border:2px solid #fff;box-shadow:0 8px 24px #b0000040}.flag-card::before{content:'★';position:absolute;right:18px;top:6px;font-size:72px;opacity:.16}.flag-card::after{content:'☾';position:absolute;right:68px;top:28px;font-size:58px;opacity:.22}.flag-card h2{position:relative}.calc-display{width:100%;padding:14px;border:0;border-radius:12px;background:#fff;color:#171717;text-align:right;font-size:1.8rem;font-weight:800;margin-bottom:10px}.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.calc-grid button{padding:9px 4px;background:#ffffffeb;color:#a40008;border:0;border-radius:12px}.calc-grid button.operator{background:#ffdddd}.calc-grid button.equal{background:#fff;color:#b00008}.date-row{display:flex;flex-wrap:wrap;gap:8px}.date-row input{min-width:0;flex:1;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink);background:var(--bg)}.result{margin:10px 0 0;padding:10px;border-radius:12px;background:#7c5cff14;font-weight:800}.holiday-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px}.holiday{padding:12px;border-radius:13px;background:var(--bg);border-left:5px solid #d71920}.holiday strong{display:block}.holiday small{margin-top:3px}.holiday .left{font-weight:800;color:#d71920}
+</style>
+<style>
+/* mor-siyah tema: cihazın açık/koyu ayarından bağımsız */
+:root,:root:root{color-scheme:dark;--bg:#07040d;--card:#170d2be6;--ink:#f1eaff;--line:#9333ea55}
+body::before{background:radial-gradient(circle at 25% 30%,#7c3aed55,transparent 35%),radial-gradient(circle at 75% 25%,#a855f740,transparent 32%),radial-gradient(circle at 50% 75%,#4c1d9566,transparent 38%)}
+h2::after,.git,button[aria-pressed=true]{background:linear-gradient(120deg,#6d28d9,#9333ea)}
+li a,li:nth-child(n) a{--r:#9333ea}li:nth-child(even) a{--r:#c084fc}
+button:hover,li a:hover{box-shadow:0 12px 28px #9333ea66}
+#acilis{background:radial-gradient(circle,#3b0764,#000)}
+.holiday{border-left-color:#9333ea}.holiday .left{color:#c084fc}
+.year-badge{top:0;right:auto;left:100%;margin-left:.55em}
+</style>
+</head>
+<body>
+<div id="acilis" aria-hidden="true"><div class="kitap"><i></i><i></i><i></i></div>Dersraf</div>
+<main>
+<h1>Dersraf<span class="year-badge">2027</span></h1>
+<p>Sınıfını ve dersini seç, test çöz veya MEB kitabını bul.</p>
+<section class="tool-card" aria-labelledby="tatil-baslik"><h2 id="tatil-baslik">🇹🇷 Okul tatilleri ve geri sayım</h2><p><small>2026-2027 MEB takvimindeki sıradaki tatiller ve özel günler. Sayaçlar bugünün tarihine göre otomatik güncellenir.</small></p><div id="tatiller" class="holiday-list"></div><p><small>Takvim: Millî Eğitim Bakanlığının 2026-2027 çalışma takvimi.</small></p></section>
+<div class="tools-grid">
+<section class="tool-card flag-card"><h2>🇹🇷 Türk bayraklı hesap makinesi</h2><input id="calc-display" class="calc-display" value="0" readonly aria-label="Hesap makinesi ekranı"><div class="calc-grid" id="calc-buttons"></div></section>
+<section class="tool-card"><h2>📅 Gün hesaplama</h2><label for="date1">Başlangıç tarihi</label><div class="date-row"><input type="date" id="date1"></div><label for="date2">Bitiş tarihi</label><div class="date-row"><input type="date" id="date2"></div><button id="date-calc" type="button" style="margin-top:10px">Gün farkını hesapla</button><p class="result" id="date-result" aria-live="polite">İki tarih seçerek aradaki gün sayısını hesapla.</p></section>
+</div>
+<a class="git" href="#lgs">LGS bölümüne git</a> <a class="git" href="oyunlar.html">Oyunlar</a>
+<h2>Sınıf</h2><div class="sec" id="g"></div>
+<h2>Ders</h2><div class="sec" id="d"></div>
+<h2 id="t"></h2><ul id="ara"></ul>
+<h2 id="sb"></h2><ul id="s"></ul>
+<h2>Resmî MEB kaynakları</h2><ul id="m"></ul>
+<h2 id="lgs">LGS 2027</h2><p id="sayac"></p>
+<h2>Konu anlatan YouTube hocaları</h2><p><small>Öneriler sınıf ve derse göre filtrelenir. Bir hocaya tıklayınca doğrudan seçtiğin sınıfın güncel konu anlatımı araması açılır; böylece eski veya yanlış sınıf videolarına takılmazsın.</small></p><ul id="yt"></ul>
+<h2>Ders ders çalış</h2><ul id="ld"></ul>
+<h2>Deneme ve örnek sorular</h2><ul id="den"></ul>
+<p><small>Siteler farklı sınıf ve dersleri kapsar; her sitede her ders bulunmayabilir.</small></p>
+<footer style="text-align:center;margin-top:32px;opacity:.75">Claude ve ChatGPT desteğiyle</footer>
+</main>
+<script>
+const dersler=n=>n<=3?["Türkçe","Matematik","Hayat Bilgisi"].concat(n>1?["İngilizce"]:[],n==3?["Fen Bilimleri"]:[])
+:n==4?["Türkçe","Matematik","Fen Bilimleri","Sosyal Bilgiler","İngilizce","Din Kültürü"]
+:n<=7?["Türkçe","Matematik","Fen Bilimleri","Sosyal Bilgiler","İngilizce","Din Kültürü"]
+:n==8?["Türkçe","Matematik","Fen Bilimleri","İnkılap Tarihi","İngilizce","Din Kültürü"]
+:["Türk Dili ve Edebiyatı","Matematik","Fizik","Kimya","Biyoloji","Tarih","Coğrafya","İngilizce","Din Kültürü"].concat(n>=11?["Felsefe"]:[]);
+// her kademe için genel siteler, bazı derslere özel olanlar
+const kademe=n=>n<=4?["wordwall.net","sanalokulumuz.com","testimiz.com","sorubak.com","testlericoz.com"]
+:n<=8?["derslig.com","tongucakademi.com","testkolik.com","test.mebders.com","testevim.com","sorubak.com","wordwall.net"]
+:["ogmmateryal.eba.gov.tr","testkolik.com","derslig.com","tahtaapp.com","testcoz.com"];
+const ozel={"Sosyal Bilgiler":["sosyalbilgiler.biz"],"İnkılap Tarihi":["sosyalbilgiler.biz"],"Coğrafya":["cografyahocasi.com"]};
+const meb=[["tymm.meb.gov.tr","Yeni müfredat ve ders kitapları"],["eba.gov.tr","Eğitim Bilişim Ağı"],["odsgm.meb.gov.tr","Ölçme ve sınav hizmetleri"],["ogmmateryal.eba.gov.tr","Lise kitapları ve testleri"]];
+let sinif=5,ders="Matematik";
+const yt=a=>"https://www.youtube.com/results?search_query="+encodeURIComponent(a);
+const q=s=>"https://www.google.com/search?q="+encodeURIComponent(s);
+const li=(u,ad,not)=>`<li><a href="${u}" target="_blank" rel="noopener">${ad}${not?`<small>${not}</small>`:""}</a></li>`;
+const el=id=>document.getElementById(id);
+function dugmeler(box,liste,secili,sec){box.innerHTML="";liste.forEach(x=>{const b=document.createElement("button");b.textContent=typeof x=="number"?x+". sınıf":x;b.setAttribute("aria-pressed",x===secili);b.onclick=()=>{sec(x);ciz()};box.append(b)})}
+function ciz(){
+if(!dersler(sinif).includes(ders))ders="Matematik";
+dugmeler(el("g"),[1,2,3,4,5,6,7,8,9,10,11,12],sinif,x=>sinif=x);
+dugmeler(el("d"),dersler(sinif),ders,x=>ders=x);
+const k=`${sinif}. sınıf ${ders}`;
+el("t").textContent=k;
+// Öğretmen önerilerini her sınıf/ders seçiminde yeniden oluştur.
+const havuz=hocaVeri[ders]||{};
+const seciliHocalar=havuz[kademeAdi(sinif)]||[];
+const hocaArama=`${sinif}. sınıf ${ders} konu anlatımı öğretmen kanalı`;
+const kartlar=seciliHocalar.map(ad=>hocaKart(ad));
+// Hazır listede o sınıf ve ders için eşleşme yoksa yanlış dersten hoca göstermeyip
+// doğrudan doğru sınıf/ders aramasını sun.
+if(!seciliHocalar.length){
+ kartlar.push(`<li><a href="${yt(hocaArama)}" target="_blank" rel="noopener"><span class="hoca-foto" style="display:grid;place-items:center;font-size:2rem;color:white">▶</span><span class="hoca-bilgi"><strong>${sinif}. sınıf ${ders} hocaları</strong><small>Bu sınıf ve derse özel konu anlatımı yapan kanalları keşfet</small><span class="hoca-etiket">YouTube'da ara ↗</span></span></a></li>`);
+}else{
+ kartlar.push(`<li><a href="${yt(hocaArama)}" target="_blank" rel="noopener"><span class="hoca-foto" style="display:grid;place-items:center;font-size:2rem;color:white">＋</span><span class="hoca-bilgi"><strong>Daha fazla ${ders} hocası keşfet</strong><small>${sinif}. sınıf için başka konu anlatım kanalları</small><span class="hoca-etiket">YouTube'da ara ↗</span></span></a></li>`);
+}
+el("yt").innerHTML=kartlar.join("");
+el("sb").textContent=k+" için siteler";
+el("s").innerHTML=[...(ozel[ders]||[]),...kademe(sinif)].map(a=>li(q("site:"+a+" "+k),a,k+" sayfalarını ara")).join("")+li(yt(k+" konu anlatımı"),"YouTube konu anlatımı",k);
+// Seçilen sınıf ve derse göre doğrudan ilgili kaynak sayfalarını aç.
+const dersSlug={"Türkçe":"turkish","Matematik":"mathematics","Fen Bilimleri":"science","Sosyal Bilgiler":"social-studies","İngilizce":"english","Din Kültürü":"religious-culture","İnkılap Tarihi":"revolution-history","Türk Dili ve Edebiyatı":"turkish-language-literature","Fizik":"physics","Kimya":"chemistry","Biyoloji":"biology","Tarih":"history","Coğrafya":"geography","Hayat Bilgisi":"life-science","Felsefe":"philosophy"};
+const eltarenaUrl=`https://eltarena.com/materials?grade=${sinif}&subject=${dersSlug[ders]||encodeURIComponent(ders.toLowerCase())}`;
+const roma={5:"v",6:"vi",7:"vii",8:"viii"};
+const sumeyyeUrl=roma[sinif]?`https://sumeyyeogultekin.com/grade/${roma[sinif]}/curriculums`:"https://sumeyyeogultekin.com/";
+const sumeyyeNot=roma[sinif]?`${sinif}. sınıf İngilizce müfredat sayfası`:`Site ağırlıklı olarak 5–8. sınıf İngilizce etkinlikleri sunuyor; ana sayfayı aç`;
+el("ara").innerHTML=li(q(k+" test çöz"),"Test ara")+li(q(k+" ders kitabı MEB pdf"),"MEB ders kitabını ara")+li(eltarenaUrl,"Eltarena – "+k,"Seçilen sınıf ve dersin materyallerini doğrudan aç")+li(sumeyyeUrl,"Sümeyye Oğultekin",sumeyyeNot);
+// Bu bölüm de her sınıf ve ders seçiminde yenilenir; LGS'ye sabitlenmez.
+el("ld").innerHTML=[
+ li(yt(k+" konu anlatımı"),k+" konu anlatımı"),
+ li(q(k+" test çöz"),k+" testi çöz"),
+ li(q(k+" çalışma kağıdı etkinlik"),k+" çalışma kağıtları ve etkinlikleri"),
+ li(q(k+" ders kitabı pdf"),k+" ders kitabı")
+].join("");
+el("den").innerHTML=[
+ li(q(k+" MEB örnek sorular"),k+" MEB örnek soruları"),
+ li(q(k+" online deneme çöz"),k+" online denemeleri"),
+ li(q(k+" kazanım değerlendirme testi"),k+" kazanım testleri")
+].join("");
+}
+el("m").innerHTML=meb.map(([u,a])=>li("https://"+u,a,u)).join("");
+
+// Hesap makinesi: yalnızca temel dört işlem ve güvenli sayısal giriş.
+(()=>{
+ const display=el('calc-display'), box=el('calc-buttons'); let expr='';
+ const keys=[['C','clear'],['±','sign'],['%','percent'],['÷','/'],['7','7'],['8','8'],['9','9'],['×','*'],['4','4'],['5','5'],['6','6'],['−','-'],['1','1'],['2','2'],['3','3'],['+','+'],['0','0'],['.','.'],['⌫','back'],['=','equal']];
+ function show(v){display.value=v||'0'}
+ function calculate(){try{if(!expr)return;const safe=expr.replace(/×/g,'*').replace(/÷/g,'/');if(!/^[0-9+*/.()\- ]+$/.test(safe))throw Error();const result=Function('"use strict";return ('+safe+')')();if(!Number.isFinite(result))throw Error();expr=String(Number(result.toFixed(10)));show(expr)}catch(e){show('Hata');expr=''}}
+ keys.forEach(([label,key])=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(['÷','×','−','+'].includes(label))b.className='operator';if(key==='equal')b.className='equal';b.onclick=()=>{if(key==='clear'){expr='';show('0')}else if(key==='back'){expr=expr.slice(0,-1);show(expr)}else if(key==='equal')calculate();else if(key==='sign'){if(expr.startsWith('-'))expr=expr.slice(1);else expr='-'+expr;show(expr)}else if(key==='percent'){const n=Number(expr);if(Number.isFinite(n)){expr=String(n/100);show(expr)}}else{expr+=key;show(expr)}};box.append(b)});
+})();
+// İki tarih arasındaki takvim günü farkı.
+(()=>{const a=el('date1'),b=el('date2'),out=el('date-result');const today=new Date();const iso=d=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};a.value=iso(today);b.value=iso(today);el('date-calc').onclick=()=>{if(!a.value||!b.value){out.textContent='Lütfen iki tarihi de seç.';return}const x=new Date(a.value+'T12:00:00'),y=new Date(b.value+'T12:00:00');const days=Math.round(Math.abs(y-x)/86400000);out.textContent=`İki tarih arasında ${days} gün var.`+(x>y?' (Başlangıç tarihi bitişten sonra.)':'')};})();
+// 2026-2027 MEB takvimindeki tatiller. Geçmiş tarihler otomatik gizlenir.
+(()=>{const events=[
+ ['Yılbaşı tatili','2027-01-01','2027-01-01'],
+ ['Yarıyıl tatili','2027-01-25','2027-02-05'],
+ ['İkinci dönem başlangıcı','2027-02-08','2027-02-08'],
+ ['Ramazan Bayramı','2027-03-08','2027-03-11'],
+ ['İkinci dönem ara tatili','2027-03-08','2027-03-12'],
+ ['23 Nisan Ulusal Egemenlik ve Çocuk Bayramı','2027-04-23','2027-04-23'],
+ ['1 Mayıs Emek ve Dayanışma Günü','2027-05-01','2027-05-01'],
+ ['Kurban Bayramı','2027-05-15','2027-05-19'],
+ ['19 Mayıs Atatürk’ü Anma, Gençlik ve Spor Bayramı','2027-05-19','2027-05-19'],
+ ['Okulların kapanışı / yaz tatili başlangıcı','2027-06-25','2027-06-25']
+ ];
+ const parse=s=>new Date(s+'T00:00:00');const today=new Date();today.setHours(0,0,0,0);const fmt=d=>new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'long',year:'numeric'}).format(d);
+ const upcoming=events.filter(e=>parse(e[2])>=today).sort((x,y)=>parse(x[1])-parse(y[1]));
+ el('tatiller').innerHTML=upcoming.map(e=>{const start=parse(e[1]),end=parse(e[2]),days=Math.max(0,Math.ceil((start-today)/86400000));const dates=fmt(start)+(e[1]!==e[2]?' – '+fmt(end):'');const countdown=days===0?'Bugün başlıyor':`${days} gün kaldı`;return `<article class="holiday"><strong>${e[0]}</strong><small>${dates}</small><span class="left">${countdown}</span></article>`}).join('')||'<p>Bu eğitim yılı için listelenen tatil kalmadı.</p>';
+})();
+// Öğretmen havuzu: ortaokul için MEB okul rehberlik listelerinde geçen kanallar
+// ve güncel sınıf/ders içeriği bulunan eğitim kanalları esas alınır.
+// Kartlar doğrudan eski/yanlış @kullanıcıadlarına değil, seçime özel YouTube aramasına gider.
+const hocaVeri={
+"Matematik":{ilkokul:["Tonguç Akademi","Khan Academy Türkçe"],ortaokul:["Benim Hocam Ortaokul","Hız Yayınları Ortaokul","Tonguç Akademi","Şenol Hoca","Rehber Matematik"],lise:["Benim Hocam Lise","Mert Hoca","Eyüp B","Rehber Matematik"]},
+"Türkçe":{ilkokul:["Tonguç Akademi","Khan Academy Türkçe"],ortaokul:["Benim Hocam Ortaokul","Hız Yayınları Ortaokul","Tonguç Akademi","Ömer Hoca ile Türkçe Dersi","Yardımcı Öğretmen"],lise:["Benim Hocam Lise","Rüştü Hoca ile Türkçe","Deniz Hoca"]},
+"Türk Dili ve Edebiyatı":{lise:["Benim Hocam Lise","Deniz Hoca","Rüştü Hoca ile Türkçe"]},
+"Fen Bilimleri":{ilkokul:["Tonguç Akademi","Khan Academy Türkçe"],ortaokul:["Benim Hocam Ortaokul","Hız Yayınları Ortaokul","Tonguç Akademi","Hocalara Geldik Ortaokul","FenLab","Derslike"]},
+"Fizik":{lise:["Özcan Aykın","VIP Fizik","Fizikle Barış","Fizikfinito","Benim Hocam Lise"]},
+"Kimya":{lise:["Kimya Adası","Benim Hocam Lise","Hocalara Geldik","Khan Academy Türkçe"]},
+"Biyoloji":{lise:["Dr. Biyoloji","Betül Biyoloji","Benim Hocam Lise","Khan Academy Türkçe"]},
+"Sosyal Bilgiler":{ortaokul:["Benim Hocam Ortaokul","Hız Yayınları Ortaokul","Tonguç Akademi","Sosyal Kale","Sosyal Bilgiler Dünyası"]},
+"İnkılap Tarihi":{ortaokul:["Benim Hocam Ortaokul","Hız Yayınları Ortaokul","Tonguç Akademi","Sosyal Kale"]},
+"Tarih":{lise:["Benim Hocam Lise","Ramazan Yetgin","Hocalara Geldik","Khan Academy Türkçe"]},
+"Coğrafya":{lise:["Coğrafyanın Kodları","Benim Hocam Lise","Hocalara Geldik"]},
+"İngilizce":{ilkokul:["Tonguç Akademi","İngilizce Konu Anlatımı - Özer Kiraz"],ortaokul:["Benim Hocam Ortaokul","Hız Yayınları Ortaokul","Tonguç Akademi","İngilizce Konu Anlatımı - Özer Kiraz","Ümit Can Hocan"],lise:["Benim Hocam Lise","Hocalara Geldik","İngilizce Konu Anlatımı - Özer Kiraz"]},
+"Din Kültürü":{ilkokul:["Tonguç Akademi"],ortaokul:["Benim Hocam Ortaokul","Hız Yayınları Ortaokul","Tonguç Akademi","İdol Hoca","Bilge Han Akademi"],lise:["Benim Hocam Lise","Hocalara Geldik"]},
+"Hayat Bilgisi":{ilkokul:["Tonguç Akademi","Khan Academy Türkçe"]},
+"Felsefe":{lise:["Benim Hocam Lise","Hocalara Geldik"]}
+};
+function kademeAdi(n){return n<=3?"ilkokul":n<=8?"ortaokul":"lise"}
+function hocaKart(ad){
+ const arama=`${sinif}. sınıf ${ders} ${ad} konu anlatımı güncel müfredat`;
+ const url=yt(arama);
+ // Dış servisler kanal adını yanlış eşleştirebildiği için her öğretmene
+ // adına özel, birbirinden farklı ve her zaman yüklenen bir profil rozeti ver.
+ const initials=ad.split(/\s+/).slice(0,2).map(x=>x[0]).join("").toLocaleUpperCase("tr-TR");
+ let hash=0; for(let i=0;i<ad.length;i++) hash=(hash*31+ad.charCodeAt(i))>>>0;
+ const hue=hash%360;
+ return `<li><a href="${url}" target="_blank" rel="noopener"><span class="hoca-avatar" style="--avatar-hue:${hue}" role="img" aria-label="${ad} için profil simgesi"><span>${initials}</span><i>▶</i></span><span class="hoca-bilgi"><strong>${ad}</strong><small>${sinif}. sınıf ${ders} için konu anlatımı ve güncel müfredat videoları</small><span class="hoca-etiket">İlgili videoları bul ↗</span></span></a></li>`;
+}
+const gun=Math.ceil((new Date(2027,5,13)-Date.now())/864e5);
+el("sayac").textContent=gun>0?`13 Haziran 2027 sınavına ${gun} gün kaldı.`:"Sınav tarihi 13 Haziran 2027 idi.";
+const sakin=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(!sakin){["📚","✏️","📐","🔬","🌍","🎨","➗","⭐","🧪","🎓"].forEach((e,i)=>{const d=document.createElement("span");d.className="ucan";d.textContent=e;d.style.cssText=`left:${i*10+2}%;animation-duration:${14+i%4*4}s;animation-delay:-${i*3}s`;document.body.append(d)});
+document.addEventListener("click",ev=>{if(!ev.target.closest("button,a"))return;for(let i=0;i<14;i++){const d=document.createElement("i");d.className="konfeti";d.style.cssText=`left:${ev.clientX}px;top:${ev.clientY}px;background:hsl(${i*26},90%,60%)`;document.body.append(d);const a=i/14*6.28;d.animate([{},{transform:`translate(${Math.cos(a)*80}px,${Math.sin(a)*80+40}px) rotate(300deg)`,opacity:0}],{duration:700,easing:"ease-out"}).onfinish=()=>d.remove()}})}
+ciz();
+</script>
+</body>
+</html>
